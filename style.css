@@ -165,12 +165,24 @@ a { color: inherit; }
   color: rgba(247, 241, 232, 0.8);
 }
 .hero-badges li::before { content: "✓ "; color: var(--amber); font-weight: 700; }
-.hero-visual { justify-self: center; width: min(230px, 55vw); }
-.cup-art .steam path { animation: steamUp 2.8s ease-in-out infinite; }
-.cup-art .steam path:nth-child(2) { animation-delay: 1.2s; }
-@keyframes steamUp {
-  0%, 100% { transform: translateY(0); opacity: 0.75; }
-  50% { transform: translateY(-7px); opacity: 0.3; }
+.hero-visual { justify-self: center; width: min(320px, 78vw); }
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  outline: 1px solid rgba(217, 150, 46, 0.35);
+  outline-offset: -1px;
+}
+
+/* ---------- photo band ---------- */
+.photo-band { margin: 0; line-height: 0; }
+.photo-band img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 32vw, 320px);
+  object-fit: cover;
 }
 
 /* ---------- sections common ---------- */
@@ -429,7 +441,6 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
   html { scroll-behavior: auto; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
   .hero-catch .char { animation: none; opacity: 1; transform: none; }
-  .cup-art .steam path { animation: none; }
 }
 
 /* ---------- responsive (PC) ---------- */
@@ -438,6 +449,7 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
   .global-nav { display: block; }
   .hero { padding: 88px 20px 110px; }
   .hero-inner { grid-template-columns: 1.15fr 0.85fr; gap: 56px; }
+  .hero-visual { width: min(380px, 40vw); }
   .hero-catch { font-size: clamp(2rem, 3.8vw, 3rem); }
   .sticky-cta { display: none; } /* 追従CTAはスマホ専用 */
   .promise-grid { grid-template-columns: repeat(3, 1fr); }
