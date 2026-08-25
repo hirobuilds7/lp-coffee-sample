@@ -6,3 +6,6 @@ assets/gen/*.jpg
 # Cloudflare Workers のビルド成果物（deploy-cf.ps1 が毎回作り直す）
 dist/
 .wrangler/
+
+# 2026-08-25 追加
+*.bak-*

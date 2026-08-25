@@ -40,13 +40,21 @@ $base = "https://lp-coffee-sample.hirobuilds7.workers.dev"
 #   remote の MD5 が全部同一＝同じ404本文を掴んどった）。
 #   待たずに鳴らすと「毎回失敗するゲート」になって誰も見んようになる＝先に200を待つ。
 Write-Output "伝播待ち..."
+# 🔴🔴 2026-08-25 追記＝「200が返る」だけでは足りんかった。
+#   PFサイトで favicon を足して再デプロイした直後、**1回目の取得だけ旧版の index.html が返った**
+#   （CF-Cache-Status: HIT・十数秒で新版に入れ替わる）。200待ちのゲートはこれを素通しして
+#   検証段で「NG index.html」と鳴る＝★待つべきは200やなく「中身が新版になること」。
+$localIndex = (Get-FileHash -Algorithm MD5 "$root\dist\index.html").Hash
 $ready = $false
 for ($i = 1; $i -le 30; $i++) {
-  $code = curl.exe -s -o NUL -w "%{http_code}" --max-time 10 "$base/"
-  if ($code -eq "200") { Write-Output ("  {0}回目で200" -f $i); $ready = $true; break }
+  $tmp = [System.IO.Path]::GetTempFileName()
+  curl.exe -sL --max-time 10 -o $tmp "$base/"
+  $remoteIndex = (Get-FileHash -Algorithm MD5 $tmp).Hash
+  Remove-Item $tmp -Force
+  if ($remoteIndex -eq $localIndex) { Write-Output ("  {0}回目で新版の index.html が返った" -f $i); $ready = $true; break }
   Start-Sleep -Seconds 3
 }
-if (-not $ready) { Write-Error "90秒待っても200が返らん＝デプロイを疑う" }
+if (-not $ready) { Write-Error "90秒待っても新版の index.html が返らん＝デプロイを疑う" }
 $files = @("index.html", "script.js", "style.css", "assets/og.png")
 Get-ChildItem "$root\dist\assets\gen\*.webp" | ForEach-Object { $files += "assets/gen/$($_.Name)" }
 $fail = 0
