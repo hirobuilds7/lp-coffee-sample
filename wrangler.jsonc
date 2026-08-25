@@ -1,0 +1,11 @@
+{
+	// LP2（サンプル焙煎所LP）の Cloudflare Workers デプロイ設定（正本: memory/project-cloudflare.md）
+	// 公開は deploy-cf.ps1 経由のみ＝dist/ に公開ファイルだけ転写してからデプロイする。
+	// ★リポ直下を assets.directory にするのは禁止＝assets/gen/ に
+	//   生成元の .jpg（1枚700〜800KB・合計13MB）が同居しとる。直デプロイしたら丸ごと上がる。
+	"name": "lp-coffee-sample",
+	"compatibility_date": "2026-08-25",
+	"assets": {
+		"directory": "./dist"
+	}
+}

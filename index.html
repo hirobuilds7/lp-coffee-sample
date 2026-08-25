@@ -9,14 +9,14 @@
   <meta property="og:title" content="サンプル焙煎所「朝を淹れる便」| LP制作サンプル">
   <meta property="og:description" content="焙煎したての豆が毎月ポストに届く、架空のコーヒー定期便のセールスLP（Web制作サンプル）。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lp-coffee-sample.vercel.app/">
-  <meta property="og:image" content="https://lp-coffee-sample.vercel.app/assets/og.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23221a14'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23d9962e' font-family='sans-serif'%3E☕%3C/text%3E%3C/svg%3E">
+  <meta property="og:url" content="https://lp-coffee-sample.hirobuilds7.workers.dev/">
+  <meta property="og:image" content="https://lp-coffee-sample.hirobuilds7.workers.dev/assets/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312100d'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23c9ac77' font-family='serif'%3E焙%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- フォントCSSは非レンダーブロッキングで読み込み（読み込み完了後にmedia切替） -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+  <!-- ★見出しは明朝の細ウェイト（200/300）＝正本 design-rules-lp.md「和文で品を出す＝明朝 or 細ウェイト」 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -26,215 +26,265 @@
 
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand"><span class="brand-mark">☕</span> サンプル焙煎所</a>
+      <a href="#top" class="brand">サンプル焙煎所</a>
       <nav class="global-nav" aria-label="ページ内メニュー">
         <a href="#about">こだわり</a>
         <a href="#voice">お客様の声</a>
         <a href="#plan">料金プラン</a>
         <a href="#faq">よくある質問</a>
       </nav>
-      <a href="#plan" class="btn btn-primary btn-header">お試し便をはじめる</a>
+      <a href="#plan" class="btn btn-ghost btn-header">お試し便をはじめる</a>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- 1. FV -->
+    <!-- 1. FV＝全面ビジュアル＋文字最小限（正本の共通項1） -->
     <section class="hero">
+      <img class="hero-bg" src="assets/gen/01-hero.webp" alt="夜明けの焙煎所。窓からの光に照らされた焙煎機" width="1408" height="768" fetchpriority="high" decoding="async">
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">焙煎したての豆が、毎月ポストに。</p>
-          <h1 class="hero-catch" id="heroCatch" aria-label="月曜の朝が、少しだけ楽しみになる。">月曜の朝が、<br>少しだけ<br class="sp-only">楽しみになる。</h1>
-          <p class="hero-sub">サンプル焙煎所の定期便「朝を淹れる便」。焙煎から48時間以内の豆を、月替わりでお届けします。選ぶ楽しさだけ残して、面倒はぜんぶこちらで。</p>
-          <div class="hero-cta">
-            <a href="#plan" class="btn btn-primary btn-large">初回580円で試してみる</a>
-          </div>
-          <ul class="hero-badges">
-            <li>送料無料</li>
-            <li>お試しは1回きり・自動継続なし</li>
-            <li>定期便もいつでも解約OK</li>
-            <li>ポスト投函で受け取り不要</li>
-          </ul>
-        </div>
-        <div class="hero-visual">
-          <!-- 写真2点: Unsplash License（商用可・クレジット不要） hero=photo-1595827295672 / beans=photo-1620820186187 -->
-          <img src="assets/hero-pourover.webp" alt="薄暗い工房で、ケトルからハンドドリップでコーヒーを淹れている様子" width="900" height="1350" fetchpriority="high" decoding="async">
+        <p class="hero-eyebrow">焙煎したての豆が、毎月ポストに</p>
+        <h1 class="hero-catch">月曜の朝が、<br>少しだけ<br class="sp-only">楽しみになる。</h1>
+        <div class="hero-cta">
+          <a href="#plan" class="btn btn-gold btn-large">初回580円で試してみる</a>
         </div>
       </div>
+      <span class="hero-scroll" aria-hidden="true"></span>
     </section>
 
-    <!-- 2. 共感 -->
-    <section class="empathy">
-      <div class="section-inner">
-        <h2 class="section-title reveal">こんな朝、続いていませんか</h2>
-        <ul class="empathy-list">
-          <li class="reveal">気づけば毎朝、同じコンビニの同じコーヒー</li>
-          <li class="reveal">豆で買ってみたいけど、選び方がわからない</li>
-          <li class="reveal">こだわりたい気持ちはあるのに、朝はバタバタで余裕がない</li>
+    <!-- 約束の帯（箱にせず罫線だけで区切る） -->
+    <ul class="assurance">
+      <li>送料無料</li>
+      <li>お試しは1回きり・自動継続なし</li>
+      <li>定期便もいつでも解約OK</li>
+      <li>ポスト投函で受け取り不要</li>
+    </ul>
+
+    <!-- 2. 共感＝2セクション目からもう写真（正本の共通項2） -->
+    <section class="split">
+      <figure class="split-media reveal">
+        <img src="assets/gen/02-intro.webp" alt="夜明け前のテーブルに置かれた一杯のコーヒー" width="511" height="764" loading="lazy" decoding="async">
+      </figure>
+      <div class="split-body reveal">
+        <p class="label">MORNING</p>
+        <h2 class="title">こんな朝、<br>続いていませんか</h2>
+        <ul class="rule-list">
+          <li>気づけば毎朝、同じコンビニの同じコーヒー</li>
+          <li>豆で買ってみたいけど、選び方がわからない</li>
+          <li>こだわりたい気持ちはあるのに、朝はバタバタで余裕がない</li>
         </ul>
-        <p class="empathy-close reveal">「朝を淹れる便」は、<strong>選ぶ手間を引き受けて、淹れる楽しさだけを残す</strong>定期便です。</p>
+        <p class="lead">「朝を淹れる便」は、<em>選ぶ手間を引き受けて、淹れる楽しさだけを残す</em>定期便です。</p>
       </div>
     </section>
 
-    <!-- 2.5 シズル写真バンド -->
-    <figure class="photo-band">
-      <img src="assets/beans-roast.webp" alt="焙煎したての深煎りコーヒー豆" width="1600" height="640" loading="lazy" decoding="async">
+    <figure class="band band-tall">
+      <img src="assets/gen/06-band1.webp" alt="焙煎したての深煎りコーヒー豆のクローズアップ" width="1408" height="768" loading="lazy" decoding="async">
     </figure>
 
-    <!-- 3. こだわり -->
-    <section class="about" id="about">
-      <div class="section-inner">
-        <p class="section-label reveal">OUR PROMISE</p>
-        <h2 class="section-title reveal">サンプル焙煎所の3つのこだわり</h2>
-        <div class="promise-grid">
-          <article class="promise-card reveal">
-            <span class="promise-num">01</span>
-            <h3>焙煎から48時間以内に発送</h3>
-            <p>コーヒーの香りがいちばん立つのは焙煎直後。工場に在庫を置かず、焙煎したその週のうちに発送します。</p>
-          </article>
-          <article class="promise-card reveal">
-            <span class="promise-num">02</span>
-            <h3>月替わりのシングルオリジン</h3>
-            <p>毎月1つの農園を選んでお届け。「今月はどこの豆やろ」が届く楽しみになります。産地カードつき（例：エチオピア イルガチェフェ＝紅茶のようにすっきり）。</p>
-          </article>
-          <article class="promise-card reveal">
-            <span class="promise-num">03</span>
-            <h3>ポストに届く、ちょうどいい量</h3>
-            <p>150g（約10杯分）をポスト投函。受け取りの予定を空ける必要はありません。豆のまま/挽いた粉を選べます。</p>
-          </article>
+    <!-- 3. こだわり＝カード3連をやめて写真とテキストの交互組みに -->
+    <section class="craft" id="about">
+      <div class="craft-head">
+        <p class="label">OUR PROMISE</p>
+        <h2 class="title">サンプル焙煎所の<br class="sp-only">3つのこだわり</h2>
+      </div>
+
+      <div class="craft-row reveal">
+        <figure class="craft-media">
+          <img src="assets/gen/03-craft1.webp" alt="焙煎機の覗き窓の中でまわる豆" width="1200" height="655" loading="lazy" decoding="async">
+        </figure>
+        <div class="craft-body">
+          <span class="num">01</span>
+          <h3>焙煎から48時間以内に発送</h3>
+          <p>コーヒーの香りがいちばん立つのは焙煎直後。工場に在庫を置かず、焙煎したその週のうちに発送します。</p>
+        </div>
+      </div>
+
+      <div class="craft-row is-reverse reveal">
+        <figure class="craft-media">
+          <img src="assets/gen/04-craft2.webp" alt="暗いスレートの上に広げた生豆" width="1200" height="655" loading="lazy" decoding="async">
+        </figure>
+        <div class="craft-body">
+          <span class="num">02</span>
+          <h3>月替わりのシングルオリジン</h3>
+          <p>毎月1つの農園を選んでお届け。「今月はどこの豆やろ」が届く楽しみになります。産地カードつき（例：エチオピア イルガチェフェ＝紅茶のようにすっきり）。</p>
+        </div>
+      </div>
+
+      <div class="craft-row reveal">
+        <figure class="craft-media">
+          <img src="assets/gen/05-craft3.webp" alt="真鍮のスコップと並んだ無地のクラフト袋" width="1200" height="655" loading="lazy" decoding="async">
+        </figure>
+        <div class="craft-body">
+          <span class="num">03</span>
+          <h3>ポストに届く、ちょうどいい量</h3>
+          <p>150g（約10杯分）をポスト投函。受け取りの予定を空ける必要はありません。豆のまま／挽いた粉を選べます。</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. 届き方 -->
+    <figure class="band">
+      <img src="assets/gen/15-detail1.webp" alt="サーバーに注がれるコーヒーと立ちのぼる湯気" width="1400" height="764" loading="lazy" decoding="async">
+    </figure>
+
+    <!-- 4. 届き方＝各ステップに写真（画像0セクションを作らん） -->
     <section class="flow-sec">
-      <div class="section-inner">
-        <h2 class="section-title reveal">届くまでは、3ステップ</h2>
+      <div class="inner">
+        <p class="label">STEPS</p>
+        <h2 class="title">届くまでは、3ステップ</h2>
         <ol class="flow">
-          <li class="reveal"><span class="flow-num">1</span><h3>好みを選ぶ</h3><p>「すっきり派（浅煎り・果実のような明るい味）」か「コク派（深煎り・チョコのような苦味）」、それと「豆/粉」を選ぶだけ。あとはおまかせ。</p></li>
-          <li class="reveal"><span class="flow-num">2</span><h3>毎月20日頃に発送</h3><p>焙煎したての豆を袋詰めして、その週のうちに発送します。</p></li>
-          <li class="reveal"><span class="flow-num">3</span><h3>ポストに届く</h3><p>不在でも大丈夫。週末の朝、ゆっくり開封してください。</p></li>
+          <li class="reveal">
+            <figure><img src="assets/gen/07-step1.webp" alt="暗い木の台に並ぶ3つの無地の袋" width="900" height="491" loading="lazy" decoding="async"></figure>
+            <span class="num">1</span>
+            <h3>好みを選ぶ</h3>
+            <p>「すっきり派（浅煎り・果実のような明るい味）」か「コク派（深煎り・チョコのような苦味）」、それと「豆／粉」を選ぶだけ。あとはおまかせ。</p>
+          </li>
+          <li class="reveal">
+            <figure><img src="assets/gen/08-step2.webp" alt="真鍮の秤と焙煎された豆" width="900" height="491" loading="lazy" decoding="async"></figure>
+            <span class="num">2</span>
+            <h3>毎月20日頃に発送</h3>
+            <p>焙煎したての豆を袋詰めして、その週のうちに発送します。</p>
+          </li>
+          <li class="reveal">
+            <figure><img src="assets/gen/09-step3.webp" alt="郵便受けに収まった平たい包み" width="900" height="491" loading="lazy" decoding="async"></figure>
+            <span class="num">3</span>
+            <h3>ポストに届く</h3>
+            <p>不在でも大丈夫。週末の朝、ゆっくり開封してください。</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. お客様の声 -->
+    <!-- 5. お客様の声＝写真の上に引用を置く（白カード3連をやめる） -->
     <section class="voice" id="voice">
-      <div class="section-inner">
-        <p class="section-label reveal">VOICE</p>
-        <h2 class="section-title reveal">続けている人の声<span class="voice-note">（※デモ用の架空の声です）</span></h2>
-        <div class="voice-slider-wrap">
-          <div class="voice-slider" id="voiceSlider" tabindex="0" aria-label="利用者の声（横スクロールできます）">
-            <blockquote class="voice-card reveal">
-              <p>「コンビニ通いが減って、逆に節約になってます。月替わりやから飽きんのがええ」</p>
-              <footer>30代・会社員（架空）</footer>
-            </blockquote>
-            <blockquote class="voice-card reveal">
-              <p>「豆の選び方が分からんくて手を出せんかった私でも、届いたら淹れるだけ。産地カード読むのが楽しみ」</p>
-              <footer>40代・在宅ワーク（架空）</footer>
-            </blockquote>
-            <blockquote class="voice-card reveal">
-              <p>「ポスト投函が地味に最強。再配達のストレスがゼロになった」</p>
-              <footer>30代・共働き（架空）</footer>
-            </blockquote>
-          </div>
+      <img class="voice-bg" src="assets/gen/10-voice.webp" alt="夜明け前の台所のカウンター" width="1408" height="768" loading="lazy" decoding="async">
+      <div class="voice-shade" aria-hidden="true"></div>
+      <div class="inner">
+        <p class="label">VOICE</p>
+        <h2 class="title">続けている人の声<span class="voice-note">（※デモ用の架空の声です）</span></h2>
+        <div class="quotes">
+          <blockquote class="reveal">
+            <p>コンビニ通いが減って、逆に節約になってます。月替わりやから飽きんのがええ</p>
+            <footer>30代・会社員（架空）</footer>
+          </blockquote>
+          <blockquote class="reveal">
+            <p>豆の選び方が分からんくて手を出せんかった私でも、届いたら淹れるだけ。産地カード読むのが楽しみ</p>
+            <footer>40代・在宅ワーク（架空）</footer>
+          </blockquote>
+          <blockquote class="reveal">
+            <p>ポスト投函が地味に最強。再配達のストレスがゼロになった</p>
+            <footer>30代・共働き（架空）</footer>
+          </blockquote>
         </div>
       </div>
     </section>
 
-    <!-- 6. 料金プラン -->
+    <figure class="band band-tall">
+      <img src="assets/gen/14-band2.webp" alt="真上から見た朝の食卓" width="1408" height="768" loading="lazy" decoding="async">
+    </figure>
+
+    <!-- 6. 料金プラン＝白カードをやめて濃色＋罫線に -->
     <section class="plan" id="plan">
-      <div class="section-inner">
-        <p class="section-label reveal">PLAN</p>
-        <h2 class="section-title reveal">料金プラン（税込・送料無料）</h2>
+      <div class="inner">
+        <p class="label">PLAN</p>
+        <h2 class="title">料金プラン（税込・送料無料）</h2>
         <div class="plan-grid">
-          <article class="plan-card reveal">
+          <article class="plan-item reveal">
+            <figure><img src="assets/gen/11-plan1.webp" alt="無地のクラフト袋がひとつ" width="900" height="491" loading="lazy" decoding="async"></figure>
             <h3>お試し便</h3>
-            <p class="plan-price"><strong>580</strong>円<span>／1回</span></p>
+            <p class="price"><strong>580</strong><span>円／1回</span></p>
             <ul>
               <li>150g（約10杯分）</li>
               <li>今月の豆をそのままお届け</li>
               <li>定期契約なし・1回きり</li>
             </ul>
-            <a href="#plan" class="btn btn-outline demo-cta">お試し便を頼む</a>
+            <a href="#plan" class="btn btn-ghost demo-cta">お試し便を頼む</a>
           </article>
-          <article class="plan-card is-popular reveal">
+          <article class="plan-item is-popular reveal">
             <p class="plan-badge">一番人気</p>
+            <figure><img src="assets/gen/12-plan2.webp" alt="口を折った無地のクラフト袋" width="900" height="491" loading="lazy" decoding="async"></figure>
             <h3>毎月便</h3>
-            <p class="plan-price"><strong>1,480</strong>円<span>／月</span></p>
+            <p class="price"><strong>1,480</strong><span>円／月</span></p>
             <ul>
               <li>150g（約10杯分）×月1回</li>
               <li>月替わりシングルオリジン</li>
               <li>スキップ・解約いつでもOK</li>
             </ul>
-            <a href="#plan" class="btn btn-primary demo-cta">毎月便をはじめる</a>
+            <a href="#plan" class="btn btn-gold demo-cta">毎月便をはじめる</a>
           </article>
-          <article class="plan-card reveal">
+          <article class="plan-item reveal">
+            <figure><img src="assets/gen/13-plan3.webp" alt="並んだ2つの無地のクラフト袋" width="900" height="491" loading="lazy" decoding="async"></figure>
             <h3>飲み比べ便</h3>
-            <p class="plan-price"><strong>2,680</strong>円<span>／月</span></p>
+            <p class="price"><strong>2,680</strong><span>円／月</span></p>
             <ul>
               <li>150g×2袋（約20杯分）</li>
               <li>毎月2種類の豆を飲み比べ</li>
               <li>スキップ・解約いつでもOK</li>
             </ul>
-            <a href="#plan" class="btn btn-outline demo-cta">飲み比べ便をはじめる</a>
+            <a href="#plan" class="btn btn-ghost demo-cta">飲み比べ便をはじめる</a>
           </article>
         </div>
-        <p class="plan-note reveal">※価格・内容・「一番人気」等の表示を含め、すべて架空です（LP制作サンプル）。ボタンは動作しません。実案件ではこうした表示に実データの根拠を紐づけて制作します。</p>
+        <p class="note reveal">※価格・内容・「一番人気」等の表示を含め、すべて架空です（LP制作サンプル）。ボタンは動作しません。実案件ではこうした表示に実データの根拠を紐づけて制作します。</p>
       </div>
     </section>
 
-    <!-- 7. FAQ -->
+    <!-- 7. FAQ＝写真を1枚添えて画像0セクションを作らん -->
     <section class="faq" id="faq">
-      <div class="section-inner">
-        <p class="section-label reveal">FAQ</p>
-        <h2 class="section-title reveal">よくある質問</h2>
-        <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary>お試し便を頼んだら、勝手に定期契約になりませんか？</summary>
-            <p>なりません。お試し便は1回きりの買い切りで、自動継続はありません。気に入ったら、あらためて毎月便をお申し込みください。</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>解約はいつでもできますか？</summary>
-            <p>はい。マイページから次回発送予定日の5日前までにお手続きいただければ、いつでも解約できます。回数の縛りはありません。</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>今月はスキップしたいのですが</summary>
-            <p>マイページから1タップでスキップできます。飲みきれない月は気軽に飛ばしてください。</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>豆を挽く道具がありません</summary>
-            <p>ご注文時に「挽いた粉」を選べます。ペーパードリップにちょうどいい中細挽きでお届けします。</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>味の好みが合わなかったら？</summary>
-            <p>お届け後の感想フォームで「もっと浅め/深め」を選ぶと、翌月から焙煎度を調整します。</p>
-          </details>
+      <div class="faq-inner">
+        <figure class="faq-media reveal">
+          <img src="assets/gen/16-detail2.webp" alt="窓の光に照らされた古い真鍮のミル" width="1400" height="764" loading="lazy" decoding="async">
+        </figure>
+        <div class="faq-body">
+          <p class="label">FAQ</p>
+          <h2 class="title">よくある質問</h2>
+          <div class="faq-list">
+            <details class="reveal">
+              <summary>お試し便を頼んだら、勝手に定期契約になりませんか？</summary>
+              <p>なりません。お試し便は1回きりの買い切りで、自動継続はありません。気に入ったら、あらためて毎月便をお申し込みください。</p>
+            </details>
+            <details class="reveal">
+              <summary>解約はいつでもできますか？</summary>
+              <p>はい。マイページから次回発送予定日の5日前までにお手続きいただければ、いつでも解約できます。回数の縛りはありません。</p>
+            </details>
+            <details class="reveal">
+              <summary>今月はスキップしたいのですが</summary>
+              <p>マイページから1タップでスキップできます。飲みきれない月は気軽に飛ばしてください。</p>
+            </details>
+            <details class="reveal">
+              <summary>豆を挽く道具がありません</summary>
+              <p>ご注文時に「挽いた粉」を選べます。ペーパードリップにちょうどいい中細挽きでお届けします。</p>
+            </details>
+            <details class="reveal">
+              <summary>味の好みが合わなかったら？</summary>
+              <p>お届け後の感想フォームで「もっと浅め／深め」を選ぶと、翌月から焙煎度を調整します。</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. クロージング -->
-    <section class="closing-sec">
-      <div class="section-inner">
-        <div class="closing reveal">
-          <h2 class="closing-catch">来月の豆から、<br class="sp-only">はじめませんか</h2>
-          <p>初回はお試し便580円・送料無料。合わなければ1回でやめられます。</p>
-          <a href="#plan" class="btn btn-primary btn-large">プランを選ぶ</a>
-        </div>
+    <!-- 8. クロージング＝全面ビジュアル -->
+    <section class="closing">
+      <img class="closing-bg" src="assets/gen/17-closing.webp" alt="夕暮れの焙煎所を戸口から見たところ" width="1408" height="768" loading="lazy" decoding="async">
+      <div class="closing-shade" aria-hidden="true"></div>
+      <div class="closing-inner reveal">
+        <h2 class="closing-catch">来月の豆から、<br class="sp-only">はじめませんか</h2>
+        <p>初回はお試し便580円・送料無料。合わなければ1回でやめられます。</p>
+        <a href="#plan" class="btn btn-gold btn-large">プランを選ぶ</a>
       </div>
     </section>
 
   </main>
 
   <div class="sticky-cta" id="stickyCta">
-    <a href="#plan" class="btn btn-primary">初回580円で試してみる</a>
+    <a href="#plan" class="btn btn-gold">初回580円で試してみる</a>
   </div>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="brand">サンプル焙煎所</p>
+    <div class="inner">
+      <p class="foot-brand">サンプル焙煎所</p>
       <p class="demo-note">このページはWeb制作サンプル（架空ブランド）です。実際の商品・販売はありません。<br>
+      写真はすべて本サンプル用に生成した画像です（実在の店舗・商品ではありません）。<br>
       制作：<a href="https://lp-excel-automation.vercel.app" target="_blank" rel="noopener">HiroBuilds</a>（LP・業務自動化ツール制作）</p>
       <p class="copyright">&copy; 2026 HiroBuilds — LP Design Sample</p>
     </div>

@@ -1,42 +1,10 @@
-// HiroBuilds LP — interactions (vanilla JS / no dependencies)
+// サンプル焙煎所 LP — interactions（素のJS／依存なし）
+// ★2026-08-25 濃色高級型への作り直しで「1文字フェードイン」を廃止した。理由2つ：
+//   (1) 過剰アニメ＝AI臭方針（LP1 では 2026-08-12 に廃止済みやった＝こっちが取り残されとった）
+//   (2) ★静止画で死ぬ＝ポートフォリオ/提案添付/出品サムネは全部スクショ＝発火前に撮ると無地で写る
+//       （実害の記録＝05_LP_D2C商品.png がヒーローとフッター以外まっさらやった）
 
-// 1. Hero catch: 1文字ずつフェードイン（brタグは維持）
-(() => {
-  const catchEl = document.getElementById("heroCatch");
-  if (!catchEl) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-
-  let delay = 0;
-  const step = 0.035; // 秒/文字
-  const wrapTextNodes = (node) => {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const frag = document.createDocumentFragment();
-        const punct = /[、。！？!?」）)]/;
-        let lastSpan = null;
-        [...child.textContent].forEach((ch) => {
-          // 句読点は直前の文字のspanに連結＝行頭に孤立させない（禁則処理）
-          if (punct.test(ch) && lastSpan) {
-            lastSpan.textContent += ch;
-            return;
-          }
-          const span = document.createElement("span");
-          span.className = "char";
-          span.textContent = ch;
-          span.style.animationDelay = `${delay.toFixed(3)}s`;
-          delay += step;
-          frag.appendChild(span);
-          lastSpan = span;
-        });
-        node.replaceChild(frag, child);
-      }
-    });
-  };
-  wrapTextNodes(catchEl);
-})();
-
-// 2. スクロール連動の出現アニメーション
+// 1. スクロール連動の出現アニメーション
 (() => {
   const targets = document.querySelectorAll(".reveal");
   if (!targets.length) return;
@@ -53,24 +21,24 @@
         }
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
   );
   targets.forEach((el) => io.observe(el));
 })();
 
-// 3. ヘッダーの影＋スマホ追従CTA（ヒーローを過ぎたら表示）
+// 2. ヘッダーの罫線＋スマホ追従CTA（ヒーローを過ぎたら表示）
 (() => {
   const header = document.getElementById("siteHeader");
   const sticky = document.getElementById("stickyCta");
   const onScroll = () => {
     if (header) header.classList.toggle("scrolled", window.scrollY > 10);
-    if (sticky) sticky.classList.toggle("visible", window.scrollY > 600);
+    if (sticky) sticky.classList.toggle("visible", window.scrollY > 700);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
 
-// 4. デモ用CTA（架空プランのボタン）はページ遷移させない
+// 3. デモ用CTA（架空プランのボタン）はページ遷移させない
 (() => {
   document.querySelectorAll(".demo-cta").forEach((btn) => {
     btn.addEventListener("click", (e) => e.preventDefault());
